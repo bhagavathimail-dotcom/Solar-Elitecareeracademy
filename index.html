@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Elite Career Academy – சோலார் ரூஃப்டாப் தீர்வுகள்</title>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&family=Noto+Sans+Tamil:wght@400;600;700&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --sun-yellow: #FFD600;
+      --deep-yellow: #FFA800;
+      --warm-orange: #FF8C00;
+      --white: #FFFFFF;
+      --off-white: #F9F9F6;
+      --light-grey: #F2F2EF;
+      --mid-grey: #E0E0DA;
+      --dark: #1A1A1A;
+      --text-body: #3A3A3A;
+      --text-muted: #888;
+      --green-accent: #27AE60;
+      --shadow: 0 8px 40px rgba(255,214,0,0.18);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Noto Sans Tamil', 'Poppins', sans-serif;
+      background: var(--off-white);
+      color: var(--text-body);
+      overflow-x: hidden;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(255,255,255,0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 3px solid var(--sun-yellow);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0.75rem 2.5rem;
+      box-shadow: 0 2px 20px rgba(255,214,0,0.15);
+    }
+    .nav-logo { display: flex; flex-direction: column; }
+    .nav-logo .brand { font-family: 'Baloo 2', cursive; font-size: 1.15rem; font-weight: 800; color: var(--dark); line-height: 1.1; }
+    .nav-logo .sub { font-size: 0.65rem; color: var(--text-muted); font-weight: 500; }
+    .nav-phones { display: flex; gap: 1rem; }
+    .nav-phone-link {
+      display: flex; align-items: center; gap: 0.35rem;
+      font-weight: 700; font-size: 0.82rem; color: var(--dark);
+      text-decoration: none; background: var(--sun-yellow);
+      padding: 0.35rem 0.8rem; border-radius: 50px;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .nav-phone-link:hover { background: var(--deep-yellow); transform: scale(1.04); }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #1a1a1a 0%, #2d2000 40%, #1a1a1a 100%);
+      position: relative; overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+      padding: 7rem 2rem 4rem;
+    }
+    .hero-sunburst {
+      position: absolute; top: -120px; right: -120px;
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(255,214,0,0.35) 0%, rgba(255,168,0,0.15) 40%, transparent 70%);
+      border-radius: 50%;
+      animation: pulse 4s ease-in-out infinite;
+    }
+    .hero-rays {
+      position: absolute; top: -80px; right: -80px; width: 520px; height: 520px;
+      background: conic-gradient(from 0deg, transparent 0deg, rgba(255,214,0,0.06) 10deg, transparent 20deg, rgba(255,168,0,0.05) 30deg, transparent 40deg, rgba(255,214,0,0.06) 50deg, transparent 60deg, rgba(255,168,0,0.05) 70deg, transparent 80deg, rgba(255,214,0,0.06) 90deg, transparent 100deg, rgba(255,168,0,0.05) 110deg, transparent 120deg, rgba(255,214,0,0.06) 130deg, transparent 140deg, rgba(255,168,0,0.05) 150deg, transparent 160deg, rgba(255,214,0,0.06) 170deg, transparent 180deg, rgba(255,168,0,0.05) 190deg, transparent 200deg, rgba(255,214,0,0.06) 210deg, transparent 220deg, rgba(255,168,0,0.05) 230deg, transparent 240deg, rgba(255,214,0,0.06) 250deg, transparent 260deg, rgba(255,168,0,0.05) 270deg, transparent 280deg, rgba(255,214,0,0.06) 290deg, transparent 300deg, rgba(255,168,0,0.05) 310deg, transparent 320deg, rgba(255,214,0,0.06) 330deg, transparent 340deg, rgba(255,168,0,0.05) 350deg, transparent 360deg);
+      animation: rotate 20s linear infinite;
+    }
+    @keyframes pulse { 0%,100%{opacity:0.7;transform:scale(1)} 50%{opacity:1;transform:scale(1.06)} }
+    @keyframes rotate { to { transform: rotate(360deg); } }
+    .hero-content { position: relative; z-index: 2; max-width: 800px; text-align: center; }
+    .hero-badge {
+      display: inline-block; background: var(--sun-yellow); color: var(--dark);
+      font-size: 0.78rem; font-weight: 700; padding: 0.3rem 1.1rem; border-radius: 50px;
+      margin-bottom: 1.5rem; animation: fadeDown 0.7s ease both;
+    }
+    .hero h1 {
+      font-size: clamp(1.9rem, 5.5vw, 3.6rem); font-weight: 700; line-height: 1.35;
+      color: var(--sun-yellow); margin-bottom: 1.2rem;
+      animation: fadeDown 0.8s ease 0.1s both;
+      text-shadow: 0 0 60px rgba(255,214,0,0.3);
+    }
+    .hero h1 span { color: var(--white); }
+    .hero p.sub {
+      font-size: clamp(0.92rem, 2.2vw, 1.1rem); color: rgba(255,255,255,0.85);
+      line-height: 1.95; margin-bottom: 2.2rem; animation: fadeDown 0.8s ease 0.2s both;
+    }
+    .hero p.sub strong { color: var(--sun-yellow); font-weight: 700; }
+    .btn-cta {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--sun-yellow), var(--deep-yellow));
+      color: var(--dark); font-weight: 800; font-size: 1.05rem;
+      padding: 1rem 2.6rem; border-radius: 50px; text-decoration: none;
+      border: none; cursor: pointer; box-shadow: 0 6px 30px rgba(255,168,0,0.5);
+      transition: transform 0.2s, box-shadow 0.2s; animation: fadeDown 0.8s ease 0.3s both;
+    }
+    .btn-cta:hover { transform: translateY(-3px) scale(1.04); box-shadow: 0 12px 40px rgba(255,168,0,0.6); }
+    .hero-stats {
+      display: flex; gap: 2rem; justify-content: center; flex-wrap: wrap;
+      margin-top: 3rem; animation: fadeUp 0.8s ease 0.5s both;
+    }
+    .hero-stat {
+      background: rgba(255,255,255,0.07); border: 1px solid rgba(255,214,0,0.25);
+      border-radius: 16px; padding: 1rem 1.6rem; text-align: center; min-width: 120px;
+    }
+    .hero-stat .num { font-family: 'Baloo 2', cursive; font-size: 1.8rem; font-weight: 800; color: var(--sun-yellow); line-height: 1; }
+    .hero-stat .lbl { font-size: 0.72rem; color: rgba(255,255,255,0.65); margin-top: 0.3rem; }
+    @keyframes fadeDown { from{opacity:0;transform:translateY(-20px)} to{opacity:1;transform:translateY(0)} }
+    @keyframes fadeUp   { from{opacity:0;transform:translateY(20px)}  to{opacity:1;transform:translateY(0)} }
+
+    /* SECTIONS */
+    section { padding: 5rem 2rem; }
+    .container { max-width: 1100px; margin: 0 auto; }
+    .section-tag {
+      display: inline-block; font-size: 0.78rem; font-weight: 700;
+      color: var(--dark); background: var(--sun-yellow);
+      padding: 0.25rem 0.9rem; border-radius: 50px; margin-bottom: 0.8rem;
+    }
+    h2.section-title {
+      font-size: clamp(1.6rem, 4vw, 2.4rem); font-weight: 700;
+      color: var(--dark); line-height: 1.4; margin-bottom: 1rem;
+    }
+    h2.section-title span { color: var(--warm-orange); }
+    .section-sub { font-size: 0.97rem; color: var(--text-muted); max-width: 600px; line-height: 1.85; }
+
+    /* PROBLEM/SOLUTION */
+    .problem-section { background: var(--white); }
+    .problem-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; margin-top: 3rem; }
+    .problem-box { background: #FFF8E1; border-left: 5px solid var(--deep-yellow); border-radius: 16px; padding: 2rem; }
+    .problem-box h3 { font-size: 1.15rem; font-weight: 700; color: var(--dark); margin-bottom: 0.8rem; }
+    .problem-box p { color: var(--text-body); line-height: 1.9; font-size: 0.95rem; }
+    .solution-list { list-style: none; display: flex; flex-direction: column; gap: 1rem; margin-top: 1rem; }
+    .solution-list li { display: flex; align-items: flex-start; gap: 1rem; background: var(--light-grey); border-radius: 12px; padding: 1rem 1.2rem; }
+    .sol-icon { font-size: 1.6rem; flex-shrink: 0; margin-top: 0.1rem; }
+    .sol-text strong { display: block; font-weight: 700; color: var(--dark); font-size: 0.95rem; }
+    .sol-text span { font-size: 0.85rem; color: var(--text-muted); }
+
+    /* SERVICES */
+    .services-section { background: var(--off-white); }
+    .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1.5rem; margin-top: 3rem; }
+    .service-card {
+      background: var(--white); border-radius: 20px; padding: 2rem 1.6rem;
+      border: 2px solid var(--mid-grey);
+      transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s;
+      position: relative; overflow: hidden;
+    }
+    .service-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+      background: linear-gradient(90deg, var(--sun-yellow), var(--deep-yellow));
+      transform: scaleX(0); transform-origin: left; transition: transform 0.3s ease;
+    }
+    .service-card:hover { border-color: var(--sun-yellow); transform: translateY(-6px); box-shadow: var(--shadow); }
+    .service-card:hover::before { transform: scaleX(1); }
+    .service-icon { font-size: 2.4rem; margin-bottom: 1rem; }
+    .service-card h3 { font-weight: 700; font-size: 1rem; color: var(--dark); margin-bottom: 0.5rem; }
+    .service-card p { font-size: 0.85rem; color: var(--text-muted); line-height: 1.8; }
+
+    /* BENEFITS TABLE */
+    .benefits-section { background: linear-gradient(135deg, #1a1a1a, #2d2000); color: var(--white); }
+    .benefits-section .section-title { color: var(--white); }
+    .benefits-table { width: 100%; border-collapse: collapse; margin-top: 2.5rem; border-radius: 16px; overflow: hidden; }
+    .benefits-table thead tr { background: var(--sun-yellow); }
+    .benefits-table thead th { padding: 1rem 1.4rem; text-align: left; font-size: 0.95rem; color: var(--dark); font-weight: 700; }
+    .benefits-table tbody tr { border-bottom: 1px solid rgba(255,255,255,0.07); transition: background 0.2s; }
+    .benefits-table tbody tr:hover { background: rgba(255,214,0,0.07); }
+    .benefits-table tbody td { padding: 1.1rem 1.4rem; font-size: 0.92rem; color: rgba(255,255,255,0.88); }
+    .benefits-table tbody td:first-child { font-weight: 700; color: var(--sun-yellow); }
+    .badge-green { background: rgba(39,174,96,0.2); color: #5dce88; font-size: 0.75rem; font-weight: 700; padding: 0.2rem 0.7rem; border-radius: 50px; display: inline-block; }
+
+    /* ABOUT */
+    .about-section { background: var(--white); }
+    .about-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; margin-top: 3rem; }
+    .about-text p { font-size: 0.97rem; color: var(--text-body); line-height: 1.95; margin-bottom: 1rem; }
+    .about-highlights { display: flex; flex-direction: column; gap: 1rem; }
+    .about-highlight { background: var(--light-grey); border-radius: 14px; padding: 1.2rem 1.4rem; display: flex; align-items: center; gap: 1rem; border-left: 4px solid var(--sun-yellow); }
+    .about-highlight .emoji { font-size: 1.8rem; }
+    .about-highlight strong { display: block; font-size: 0.95rem; color: var(--dark); font-weight: 700; }
+    .about-highlight span { font-size: 0.82rem; color: var(--text-muted); }
+
+    /* LEAD FORM */
+    .form-section { background: linear-gradient(135deg, #FFF8D6 0%, #FFFDE7 100%); border-top: 4px solid var(--sun-yellow); }
+    .form-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+    .form-info h2 { font-size: clamp(1.5rem, 3.5vw, 2.1rem); font-weight: 700; color: var(--dark); margin-bottom: 1rem; line-height: 1.45; }
+    .form-info h2 span { color: var(--warm-orange); }
+    .form-info p { color: var(--text-body); font-size: 0.95rem; line-height: 1.9; margin-bottom: 1.5rem; }
+    .form-perks { list-style: none; display: flex; flex-direction: column; gap: 0.7rem; }
+    .form-perks li { display: flex; align-items: center; gap: 0.7rem; font-size: 0.9rem; font-weight: 600; color: var(--dark); }
+    .form-perks li::before { content: '✓'; background: var(--sun-yellow); color: var(--dark); border-radius: 50%; width: 22px; height: 22px; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 900; flex-shrink: 0; }
+    .lead-form { background: var(--white); border-radius: 24px; padding: 2.5rem; box-shadow: 0 8px 50px rgba(0,0,0,0.08); }
+    .lead-form h3 { font-size: 1.2rem; font-weight: 700; color: var(--dark); margin-bottom: 1.5rem; text-align: center; }
+    .form-group { margin-bottom: 1.1rem; }
+    .form-group label { display: block; font-size: 0.83rem; font-weight: 700; color: var(--dark); margin-bottom: 0.35rem; }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%; padding: 0.8rem 1rem; border: 2px solid var(--mid-grey); border-radius: 10px;
+      font-family: 'Noto Sans Tamil', sans-serif; font-size: 0.9rem; color: var(--dark);
+      background: var(--off-white); transition: border-color 0.2s, box-shadow 0.2s; outline: none;
+    }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+      border-color: var(--sun-yellow); box-shadow: 0 0 0 3px rgba(255,214,0,0.2);
+    }
+    .form-group textarea { resize: vertical; min-height: 80px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .btn-submit {
+      width: 100%; padding: 1rem;
+      background: linear-gradient(135deg, var(--sun-yellow), var(--deep-yellow));
+      color: var(--dark); font-family: 'Noto Sans Tamil', sans-serif;
+      font-size: 1rem; font-weight: 700; border: none; border-radius: 12px; cursor: pointer;
+      box-shadow: 0 4px 20px rgba(255,168,0,0.4); transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .btn-submit:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(255,168,0,0.5); }
+    .form-note { text-align: center; font-size: 0.78rem; color: var(--text-muted); margin-top: 0.8rem; }
+    .form-success { display: none; text-align: center; padding: 2rem; }
+    .form-success .tick { font-size: 3rem; margin-bottom: 0.5rem; }
+    .form-success h4 { font-size: 1.3rem; font-weight: 700; color: var(--dark); }
+    .form-success p { font-size: 0.9rem; color: var(--text-muted); margin-top: 0.5rem; }
+
+    /* FOOTER */
+    footer { background: var(--dark); color: var(--white); padding: 4rem 2rem 2rem; }
+    .footer-inner { max-width: 1100px; margin: 0 auto; }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 3rem; }
+    .footer-brand .brand-name { font-family: 'Baloo 2', cursive; font-size: 1.5rem; font-weight: 800; color: var(--sun-yellow); }
+    .footer-brand .partner { font-size: 0.75rem; color: rgba(255,255,255,0.5); margin-top: 0.2rem; }
+    .footer-brand .tagline-big { font-size: 1.05rem; font-weight: 700; color: rgba(255,255,255,0.9); margin-top: 1.2rem; line-height: 1.65; }
+    .footer-brand .tagline-big span { color: var(--sun-yellow); }
+    .footer-col h4 { font-size: 0.8rem; font-weight: 700; color: var(--sun-yellow); margin-bottom: 1.2rem; }
+    .footer-col p, .footer-col a { font-size: 0.88rem; color: rgba(255,255,255,0.7); text-decoration: none; display: block; margin-bottom: 0.5rem; line-height: 1.7; }
+    .footer-col a:hover { color: var(--sun-yellow); }
+    .phone-links { display: flex; flex-direction: column; gap: 0.6rem; margin-top: 0.5rem; }
+    .phone-link {
+      display: flex; align-items: center; gap: 0.6rem;
+      background: rgba(255,214,0,0.12); border: 1px solid rgba(255,214,0,0.25);
+      border-radius: 10px; padding: 0.6rem 1rem; text-decoration: none;
+      color: var(--sun-yellow) !important; font-weight: 700; font-size: 0.95rem;
+      transition: background 0.2s;
+    }
+    .phone-link:hover { background: rgba(255,214,0,0.2); }
+    .footer-divider { border: none; border-top: 1px solid rgba(255,255,255,0.1); margin: 3rem 0 1.5rem; }
+    .footer-bottom { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+    .footer-bottom p { font-size: 0.78rem; color: rgba(255,255,255,0.4); }
+
+    /* FLOATING BAR */
+    .float-bar {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 90;
+      background: var(--dark); border-top: 3px solid var(--sun-yellow);
+      display: flex; align-items: center; justify-content: center; gap: 1rem;
+      padding: 0.75rem 1.5rem; box-shadow: 0 -4px 20px rgba(0,0,0,0.3);
+    }
+    .float-bar span { color: rgba(255,255,255,0.75); font-size: 0.82rem; font-weight: 500; }
+    .float-bar a {
+      display: flex; align-items: center; gap: 0.4rem;
+      background: var(--sun-yellow); color: var(--dark); font-weight: 700; font-size: 0.88rem;
+      padding: 0.5rem 1.2rem; border-radius: 50px; text-decoration: none; transition: background 0.2s;
+    }
+    .float-bar a:hover { background: var(--deep-yellow); }
+
+    @media(max-width: 768px) {
+      nav { padding: 0.75rem 1.2rem; }
+      .nav-phones { gap: 0.5rem; }
+      .nav-phone-link { font-size: 0.7rem; padding: 0.3rem 0.6rem; }
+      .problem-grid, .about-inner, .form-inner { grid-template-columns: 1fr; gap: 2rem; }
+      .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .form-row { grid-template-columns: 1fr; }
+      .hero-stats { gap: 1rem; }
+      .float-bar { flex-wrap: wrap; gap: 0.5rem; }
+      .float-bar span { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <span class="brand">☀️ Elite Career Academy</span>
+    <span class="sub">Shree Sai Sys-ன் அங்கீகரிக்கப்பட்ட சேனல் பார்ட்னர்</span>
+  </div>
+  <div class="nav-phones">
+    <a href="tel:9500609108" class="nav-phone-link">📞 9500609108</a>
+    <a href="tel:9842243720" class="nav-phone-link">📞 9842243720</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-sunburst"></div>
+  <div class="hero-rays"></div>
+  <div class="hero-content">
+    <div class="hero-badge">🏛️ PM சூர்யா கார் முஃப்த் பிஜ்லி யோஜனா – அங்கீகரிக்கப்பட்ட பார்ட்னர்</div>
+    <h1>உங்கள் கரண்ட் பில்லை <span>பூஜ்யம்</span> ஆக்க தயாரா? ☀️</h1>
+    <p class="sub">
+      Shree Sai Sys வழியாக <strong>PM சூர்யா கார் முஃப்த் பிஜ்லி யோஜனா</strong> திட்டத்தில் சோலார் பொருத்துங்கள்.<br/>
+      மத்திய அரசு மானியம் மூலம் <strong>₹78,000 வரை சேமிக்கலாம்!</strong>
+    </p>
+    <a href="#lead-form" class="btn-cta">☀️ இலவச மதிப்பீடு பெறுங்கள்</a>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="num">₹78K</div><div class="lbl">அரசு மானியம்</div></div>
+      <div class="hero-stat"><div class="num">90%</div><div class="lbl">பில் குறைப்பு</div></div>
+      <div class="hero-stat"><div class="num">25 ஆண்டு</div><div class="lbl">உத்தரவாதம்</div></div>
+      <div class="hero-stat"><div class="num">3–4 ஆண்டு</div><div class="lbl">முதலீடு திரும்பும்</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEM & SOLUTION -->
+<section class="problem-section">
+  <div class="container">
+    <span class="section-tag">💡 பிரச்சனை என்ன?</span>
+    <h2 class="section-title">கரண்ட் பில் <span>ஏறிக்கொண்டே போகுதா?</span></h2>
+    <p class="section-sub">TNEB கட்டணம் பற்றி கவலைப்படாதீர்கள். ஒரு நிரந்தர தீர்வு இருக்கிறது!</p>
+    <div class="problem-grid">
+      <div class="problem-box">
+        <h3>😟 உங்களுக்குத் தெரியுமா?</h3>
+        <p>ஒவ்வொரு மாதமும் கரண்ட் பில் பார்க்கும்போது மனசு வலிக்குதா? TNEB கட்டணம் தொடர்ந்து உயர்ந்துகொண்டே இருக்கிறது. இதற்கு ஒரு நிரந்தர தீர்வு இருக்கிறது — சோலார் எனர்ஜி!</p>
+        <br/>
+        <p>On-Grid சோலார் சிஸ்டம் பொருத்தினால், உங்கள் சொந்த மாடியிலேயே மின்சாரம் உற்பத்தி செய்யலாம். மிகுதியான யூனிட்களை TNEB-க்கு விற்கவும் வாய்ப்பு இருக்கிறது!</p>
+      </div>
+      <ul class="solution-list">
+        <li>
+          <div class="sol-icon">💰</div>
+          <div class="sol-text">
+            <strong>90% வரை பில் சேமிப்பு</strong>
+            <span>மாதாந்திர கரண்ட் பில் கணிசமாக குறையும். உண்மையான சேமிப்பு, உண்மையான மாற்றம்.</span>
+          </div>
+        </li>
+        <li>
+          <div class="sol-icon">🏛️</div>
+          <div class="sol-text">
+            <strong>மத்திய அரசு நேரடி மானியம்</strong>
+            <span>PM சூர்யா கார் திட்டத்தில் ₹78,000 வரை நேரடி மானியம் கிடைக்கும். நாங்கள் வழிகாட்டுவோம்.</span>
+          </div>
+        </li>
+        <li>
+          <div class="sol-icon">🔧</div>
+          <div class="sol-text">
+            <strong>25 ஆண்டு உத்தரவாதம் & எளிய பராமரிப்பு</strong>
+            <span>நீண்ட ஆயுள் கொண்ட சோலார் பேனல்கள். பராமரிப்பு செலவு கிட்டத்தட்ட இல்லை. ஒருமுறை பொருத்தினால் — நிம்மதியாக இருங்கள்!</span>
+          </div>
+        </li>
+        <li>
+          <div class="sol-icon">🌱</div>
+          <div class="sol-text">
+            <strong>சுற்றுச்சூழலுக்கு நல்லது</strong>
+            <span>தூய்மையான எனர்ஜி பயன்படுத்துவோம். வரும் தலைமுறைக்கு சிறந்த சூழலை விட்டுச்செல்வோம்.</span>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services-section">
+  <div class="container">
+    <span class="section-tag">🛠️ எங்கள் சேவைகள்</span>
+    <h2 class="section-title">நாங்கள் என்ன <span>செய்கிறோம்?</span></h2>
+    <p class="section-sub">ஆலோசனை முதல் நிறுவல் வரை — முழு சோலார் தீர்வுகள் எங்களிடம் இருக்கின்றன!</p>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">🏛️</div>
+        <h3>PM சூர்யா கார் திட்டம்</h3>
+        <p>அரசு பதிவு, ஆவணங்கள் மற்றும் நிறுவல் குறித்த முழு வழிகாட்டுதல். மானியம் பெற நாங்கள் உதவுவோம்.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🏠</div>
+        <h3>தனிப்பயன் ரூஃப்டாப் சோலார்</h3>
+        <p>உங்கள் வீட்டு தேவைக்கு ஏற்றவாறு சிறப்பாக வடிவமைப்போம். 1kW முதல் 10kW+ சிஸ்டம்கள் கிடைக்கும்.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">💡</div>
+        <h3>ஸ்மார்ட் லைட்டிங் தீர்வுகள்</h3>
+        <p>வீடு மற்றும் அலுவலகத்திற்கு ஆற்றல் சேமிக்கும் ஸ்மார்ட் விளக்குகள். சோலார் + ஸ்மார்ட் லைட் = அதிகபட்ச சேமிப்பு!</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">👷</div>
+        <h3>ME Energy நிபுணர் குழு</h3>
+        <p>ME Energy படிப்பு முடித்த சான்றிதழ் பெற்ற நிபுணர்கள் மூலம் தொழில்முறை நிறுவல். தரம் உத்தரவாதம்!</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BENEFITS TABLE -->
+<section class="benefits-section">
+  <div class="container">
+    <span class="section-tag">📊 விரைவான பார்வை</span>
+    <h2 class="section-title">சோலார் நன்மைகள் <span style="color:var(--sun-yellow)">ஒரே பார்வையில்</span></h2>
+    <table class="benefits-table">
+      <thead>
+        <tr>
+          <th>அம்சம்</th>
+          <th>நன்மை</th>
+          <th>நிலை</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>💰 அரசு மானியம்</td>
+          <td>PM சூர்யா கார் திட்டம் மூலம் ₹78,000 வரை நேரடி பணமாக திரும்பப் பெறலாம்</td>
+          <td><span class="badge-green">✓ இப்போதே கிடைக்கும்</span></td>
+        </tr>
+        <tr>
+          <td>📈 முதலீடு திரும்பும் காலம்</td>
+          <td>3 முதல் 4 ஆண்டுகளில் உங்கள் முழு முதலீடும் திரும்பிவிடும்</td>
+          <td><span class="badge-green">✓ நிரூபிக்கப்பட்டது</span></td>
+        </tr>
+        <tr>
+          <td>🔧 நீண்டகால ஆதரவு</td>
+          <td>Shree Sai Sys நிபுணர் குழுவிடம் இருந்து வாழ்நாள் தொழில்நுட்ப ஆதரவு</td>
+          <td><span class="badge-green">✓ உள்ளடங்கியது</span></td>
+        </tr>
+        <tr>
+          <td>⚡ பில் குறைப்பு</td>
+          <td>மாதாந்திர TNEB பில் 90% வரை குறையும்</td>
+          <td><span class="badge-green">✓ உத்தரவாதம்</span></td>
+        </tr>
+        <tr>
+          <td>🛡️ உத்தரவாதம்</td>
+          <td>25 ஆண்டு பேனல் உத்தரவாதம் + இன்வர்ட்டர் உத்தரவாதம் உள்ளடங்கியது</td>
+          <td><span class="badge-green">✓ 25 ஆண்டுகள்</span></td>
+        </tr>
+        <tr>
+          <td>📋 ஆவண பணிகள்</td>
+          <td>TNEB நெட்-மீட்டரிங், மானிய விண்ணப்பம் அனைத்தும் நாங்கள் கவனிப்போம்</td>
+          <td><span class="badge-green">✓ நாங்கள் செய்வோம்</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about-section">
+  <div class="container">
+    <span class="section-tag">🏢 எங்களைப் பற்றி</span>
+    <h2 class="section-title">நாங்கள் யார்? <span>ஏன் நம்பலாம்?</span></h2>
+    <div class="about-inner">
+      <div class="about-text">
+        <p>Elite Career Academy-ல் நாங்கள் பொறியியல் சிறப்பை முன்னுரிமையாக கொண்டிருக்கிறோம். ME Energy படிப்பு முடித்த தொழில்முறை தலைமையில், சிறந்த தரமான சோலார் பேனல்கள் மற்றும் இன்வர்ட்டர்களை மட்டுமே பயன்படுத்துகிறோம்.</p>
+        <p>Shree Sai Sys-ன் அங்கீகரிக்கப்பட்ட சேனல் பார்ட்னராக, தமிழ்நாட்டில் உள்ள வீட்டு உரிமையாளர்கள் மற்றும் சிறு வணிகர்களுக்கு சிறந்த சோலார் தீர்வுகளை வழங்கி வருகிறோம். நாகர்கோவில் மற்றும் கோயம்புத்தூரில் செயலில் இருக்கிறோம்.</p>
+        <p><strong>வாடிக்கையாளர் திருப்தி தான் எங்கள் முக்கிய இலக்கு.</strong> ஒரே ஒரு போன் கால்-ல் உங்கள் சோலார் பயணம் தொடங்கலாம்!</p>
+      </div>
+      <div class="about-highlights">
+        <div class="about-highlight">
+          <span class="emoji">🎓</span>
+          <div>
+            <strong>ME Energy தகுதி பெற்ற நிபுணர்கள்</strong>
+            <span>சோலார் நிபுணத்துவம் கொண்ட தொழில்முறை பொறியியல் பின்னணி</span>
+          </div>
+        </div>
+        <div class="about-highlight">
+          <span class="emoji">🏛️</span>
+          <div>
+            <strong>அரசு அங்கீகரிக்கப்பட்ட பார்ட்னர்</strong>
+            <span>PM சூர்யா கார் முஃப்த் பிஜ்லி யோஜனா கீழ் அங்கீகரிக்கப்பட்டது</span>
+          </div>
+        </div>
+        <div class="about-highlight">
+          <span class="emoji">⭐</span>
+          <div>
+            <strong>தரம் எப்போதும் முதலிடம்</strong>
+            <span>சிறந்த தரமான பேனல்கள் மற்றும் இன்வர்ட்டர்கள் மட்டுமே. தரத்தில் சமரசம் இல்லை.</span>
+          </div>
+        </div>
+        <div class="about-highlight">
+          <span class="emoji">📍</span>
+          <div>
+            <strong>தமிழ்நாடு முழுவதும் சேவை</strong>
+            <span>நாகர்கோவில் & கோயம்புத்தூர் — தமிழ்நாடு முழுவதும் விரிவடைகிறோம்</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LEAD FORM -->
+<section class="form-section" id="lead-form">
+  <div class="container">
+    <div class="form-inner">
+      <div class="form-info">
+        <span class="section-tag">📩 இலவச ஆலோசனை</span>
+        <h2>இன்றே வாங்க, <span>இலவச மதிப்பீடு பெறுங்கள்!</span></h2>
+        <p>உங்கள் மின்சார பில்லைப் பார்த்து தனிப்பயன் சோலார் திட்டம் தயார் செய்ய ஒரே ஒரு கால் போதும். எங்கள் நிபுணர்கள் உங்கள் வீட்டை மதிப்பிட்டு சிறந்த தீர்வை பரிந்துரைப்பார்கள் — முற்றிலும் இலவசமாக!</p>
+        <ul class="form-perks">
+          <li>இலவச தள ஆய்வு & மதிப்பீடு</li>
+          <li>மானியம் தகுதி சரிபார்ப்பு</li>
+          <li>தனிப்பயன் சிஸ்டம் வடிவமைப்பு</li>
+          <li>கட்டாயமில்லை, அழுத்தமில்லை</li>
+          <li>தமிழிலேயே பேசலாம், எளிமையாக பேசுவோம்!</li>
+        </ul>
+      </div>
+      <div class="lead-form" id="the-form">
+        <h3>☀️ உங்கள் விவரங்களை கொடுங்கள்</h3>
+        <div class="form-group">
+          <label>உங்கள் பெயர் *</label>
+          <input type="text" id="name" placeholder="எ.கா: ராஜேஷ் குமார்" required/>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>தொலைபேசி எண் *</label>
+            <input type="tel" id="phone" placeholder="9XXXXXXXXX" required/>
+          </div>
+          <div class="form-group">
+            <label>மாவட்டம் / நகரம் *</label>
+            <input type="text" id="city" placeholder="எ.கா: நாகர்கோவில்"/>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>சொத்து வகை</label>
+          <select id="prop-type">
+            <option value="">தேர்வு செய்யுங்கள்...</option>
+            <option>வீடு (Residential)</option>
+            <option>சிறு வணிகம் / கடை</option>
+            <option>அலுவலகம் / வணிக கட்டிடம்</option>
+            <option>விவசாயம் / நிலம்</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>மாதாந்திர கரண்ட் பில் தோராயமாக</label>
+          <select id="bill">
+            <option value="">தேர்வு செய்யுங்கள்...</option>
+            <option>₹1,000-க்கும் கீழே</option>
+            <option>₹1,000 – ₹3,000</option>
+            <option>₹3,000 – ₹6,000</option>
+            <option>₹6,000 – ₹10,000</option>
+            <option>₹10,000-க்கும் மேல்</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>கேள்வி / செய்தி (விருப்பமானது)</label>
+          <textarea id="msg" placeholder="உங்கள் குறிப்பிட்ட தேவைகள் அல்லது கேள்விகளை தெரிவியுங்கள்..."></textarea>
+        </div>
+        <button class="btn-submit" onclick="submitForm()">☀️ இலவச மதிப்பீடு பெறுங்கள் — என்னை அழைக்கவும்!</button>
+        <p class="form-note">🔒 உங்கள் விவரங்கள் பாதுகாப்பாக இருக்கும். ஸ்பேம் இல்லை, வாக்குறுதி!</p>
+      </div>
+      <div class="form-success" id="form-success">
+        <div class="tick">🎉</div>
+        <h4>நன்றி! விரைவில் தொடர்பு கொள்கிறோம்.</h4>
+        <p>உங்கள் விவரங்கள் கிடைத்தது! ஒரு நிபுணர் 24 மணி நேரத்திற்குள் உங்களை அழைப்பார்.</p>
+        <br/>
+        <p style="font-weight:700;color:#3A3A3A;">நேரடியாக அழைக்க:</p>
+        <div style="margin-top:0.8rem;display:flex;flex-direction:column;gap:0.6rem;">
+          <a href="tel:9500609108" style="background:var(--sun-yellow);padding:0.7rem;border-radius:10px;text-decoration:none;font-weight:800;color:#1A1A1A;text-align:center;">📞 9500609108</a>
+          <a href="tel:9500750222" style="background:var(--sun-yellow);padding:0.7rem;border-radius:10px;text-decoration:none;font-weight:800;color:#1A1A1A;text-align:center;">📞 9500750222</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="brand-name">☀️ Elite Career Academy</div>
+        <div class="partner">Shree Sai Sys-ன் சேனல் பார்ட்னர்</div>
+        <div class="tagline-big">இனிமேல் <span>சூரியன்</span> உதவியோடு<br/>உங்கள் வீட்டில் <span>வெளிச்சம் எரியட்டும்!</span> 🌟</div>
+      </div>
+      <div class="footer-col">
+        <h4>📍 எங்கள் இடங்கள்</h4>
+        <p>நாகர்கோவில், தமிழ்நாடு</p>
+        <p>கோயம்புத்தூர், தமிழ்நாடு</p>
+        <br/>
+        <h4>🛠️ சேவைகள்</h4>
+        <p>PM சூர்யா கார் திட்டம்</p>
+        <p>தனிப்பயன் ரூஃப்டாப் சோலார்</p>
+        <p>ஸ்மார்ட் லைட்டிங்</p>
+        <p>நிபுணர் நிறுவல்</p>
+      </div>
+      <div class="footer-col">
+        <h4>📞 இப்போதே அழைக்கவும்</h4>
+        <div class="phone-links">
+          <a href="tel:9500609108" class="phone-link">📞 9500609108</a>
+          <a href="tel:9500750222" class="phone-link">📞 9500750222</a>
+          <a href="tel:9842243720" class="phone-link">📞 9842243720</a>
+        </div>
+      </div>
+    </div>
+    <hr class="footer-divider"/>
+    <div class="footer-bottom">
+      <p>© 2024 Elite Career Academy · Shree Sai Sys-ன் சேனல் பார்ட்னர் · தமிழ்நாடு</p>
+      <p>PM சூர்யா கார் முஃப்த் பிஜ்லி யோஜனா · அங்கீகரிக்கப்பட்ட நிறுவல் பார்ட்னர்</p>
+    </div>
+  </div>
+</footer>
+
+<!-- FLOATING BAR -->
+<div class="float-bar">
+  <span>📞 இப்போதே அழையுங்கள் — இலவச ஆலோசனை!</span>
+  <a href="tel:9500609108">📞 9500609108</a>
+  <a href="tel:9500750222">📞 9500750222</a>
+  <a href="#lead-form">☀️ இலவச மதிப்பீடு</a>
+</div>
+
+<script>
+  function submitForm() {
+    const name = document.getElementById('name').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+    if (!name || !phone) {
+      alert('பெயர் மற்றும் தொலைபேசி எண் கட்டாயம்! தயவுசெய்து நிரப்பவும். 🙏');
+      return;
+    }
+    document.getElementById('the-form').style.display = 'none';
+    document.getElementById('form-success').style.display = 'block';
+  }
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        window.scrollTo({ top: target.offsetTop - 80, behavior: 'smooth' });
+      }
+    });
+  });
+</script>
+</body>
+</html>
